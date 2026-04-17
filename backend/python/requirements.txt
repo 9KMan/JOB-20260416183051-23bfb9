@@ -1,0 +1,10 @@
+# Apple Wallet Pass Generator
+# Requirements: Python 3.9+
+# 
+# For production use, install pyjwt and cryptography for pass signing:
+# pip install pyjwt cryptography
+
+# Note: Actual .pkpass signing requires Apple WWDR intermediate certificate
+# and proper pass Type ID from Apple Developer account
+
+python-dateutil==1.5

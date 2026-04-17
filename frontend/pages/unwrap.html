@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Wallet - Unwrap Your Pass</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #1a1a1a;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .pass-preview {
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .pass-header {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        .pass-destination {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .pass-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            font-size: 13px;
+        }
+        .pass-detail-label {
+            opacity: 0.8;
+            font-size: 11px;
+            margin-bottom: 2px;
+        }
+        .pass-detail-value {
+            font-weight: 500;
+        }
+        .add-button {
+            display: inline-block;
+            background: #007AFF;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+        .add-button:hover {
+            background: #0066CC;
+        }
+        .qr-code {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        .qr-placeholder {
+            width: 100px;
+            height: 100px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>Travel Wallet</h1>
+            <p class="subtitle">Your pass is ready to add</p>
+            
+            <div class="pass-preview">
+                <div class="pass-header">DESTINATION</div>
+                <div class="pass-destination" id="destination">Loading...</div>
+                <div class="pass-details">
+                    <div>
+                        <div class="pass-detail-label">TRAVELER</div>
+                        <div class="pass-detail-value" id="passenger">...</div>
+                    </div>
+                    <div>
+                        <div class="pass-detail-label">TRIP ID</div>
+                        <div class="pass-detail-value" id="tripId">...</div>
+                    </div>
+                </div>
+            </div>
+            
+            <a href="#" class="add-button" id="addToWallet">Add to Apple Wallet</a>
+            
+            <div class="qr-code">
+                <div class="qr-placeholder">QR Code</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tripId = window.location.pathname.split('/').pop();
+        
+        fetch(`/api/trips/${tripId}`)
+            .then(res => res.json())
+            .then(trip => {
+                document.getElementById('destination').textContent = trip.destination;
+                document.getElementById('passenger').textContent = trip.passengerName;
+                document.getElementById('tripId').textContent = trip.id.substring(0, 8).toUpperCase();
+            })
+            .catch(err => {
+                console.error('Error loading trip:', err);
+            });
+    </script>
+</body>
+</html>

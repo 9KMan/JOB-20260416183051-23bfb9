@@ -1,0 +1,21 @@
+import { Pool } from 'pg';
+import { Trip, Pass, User, Order, NotificationRecord, TripState } from '../models/types.js';
+declare const pool: Pool;
+export declare function initDatabase(): Promise<void>;
+export declare function createUser(email: string, name: string): Promise<User>;
+export declare function getUserByEmail(email: string): Promise<User | null>;
+export declare function createTrip(trip: Omit<Trip, 'id' | 'createdAt' | 'updatedAt'>): Promise<Trip>;
+export declare function getTripById(id: string): Promise<Trip | null>;
+export declare function updateTripState(tripId: string, state: TripState): Promise<Trip | null>;
+export declare function createPass(tripId: string, serialNumber: string, passData?: Buffer): Promise<Pass>;
+export declare function getPassBySerial(serialNumber: string): Promise<Pass | null>;
+export declare function updatePassData(serialNumber: string, passData: Buffer): Promise<Pass | null>;
+export declare function registerDeviceForPass(serialNumber: string, deviceId: string): Promise<void>;
+export declare function unregisterDevice(serialNumber: string, deviceId: string): Promise<void>;
+export declare function createOrder(order: Omit<Order, 'id' | 'createdAt'>): Promise<Order>;
+export declare function getOrderByStripeId(stripePaymentId: string): Promise<Order | null>;
+export declare function createNotification(notification: Omit<NotificationRecord, 'id'>): Promise<NotificationRecord>;
+export declare function getPendingNotifications(): Promise<NotificationRecord[]>;
+export declare function markNotificationSent(id: string): Promise<void>;
+export { pool };
+//# sourceMappingURL=database.d.ts.map

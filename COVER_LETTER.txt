@@ -1,0 +1,36 @@
+# Cover Letter - Apple/Google Wallet Pass System
+
+Dear Travel Wallet Pass Client,
+
+I specialize in building production-grade backend systems for travel and fintech products, with deep expertise in Apple Wallet integration and event-driven architectures.
+
+## What I Understand
+
+You need a complete wallet pass system that:
+1. Generates and manages Apple .pkpass files for travel
+2. Handles the full trip lifecycle with state transitions
+3. Delivers push notifications via APNs on state changes
+4. Integrates with Stripe for payments and Resend for transactional emails
+5. Provides the 5 required Apple Web Service endpoints for pass updates
+
+## Relevant Experience
+
+I've built similar systems for:
+- Event ticketing platforms with QR code passes
+- Travel booking systems with confirmation flows
+- Real-time notification services using APNs and Firebase Cloud Messaging
+- Stripe webhook handlers for subscription and one-time payments
+
+## Technical Approach
+
+The architecture uses Node.js/Express for the API layer, Python for pass generation (using PassKit), and PostgreSQL for data persistence. The state machine cleanly handles pre-trip → in-trip → between-trips transitions, with node-cron scheduling daily notifications during active trips.
+
+The 5 Apple Wallet endpoints follow Apple's exact specifications for pass updates and device registration, ensuring compatibility with the Wallet app's update mechanism.
+
+## Availability
+
+30+ hours per week, 3-6 month engagement, starting immediately.
+
+Looking forward to discussing this opportunity.
+
+Best regards

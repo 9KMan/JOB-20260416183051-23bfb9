@@ -1,0 +1,24 @@
+TITLE: Backend Dev — Apple/Google Wallet Pass System for Travel Product
+CLIENT: Travel Wallet Pass Client
+TIER: HIGH | BUDGET: $Open (proposals + milestone-based) | RATE: Hourly, 30+ hrs/week, 3-6 months
+TIMELINE: None
+TECH_STACK: Node.js, Python, PassKit, Vercel, Supabase, Postgres, Stripe, APNs, Resend
+URL: https://www.upwork.com/jobs/~022044811142330212430
+
+DESCRIPTION:
+Backend Dev — Apple/Google Wallet Pass System for Travel Product (Node.js/Python)
+Posted yesterday | Worldwide
+
+MVP: Apple Wallet Pass only (Google Wallet post-MVP)
+Budget: Open to proposals, milestone-based preferred | 30+ hrs/week | 3-6 months | Expert
+
+SYSTEM TO BUILD:
+1. Wallet pass system (Apple .pkpass — Poster Event Ticket format)
+2. Server-side state machine: pre-trip -> in-trip -> between-trips
+3. Push field + image updates per state transition via APNs
+4. Daily scheduled notification (1/day during trip)
+5. Apple web service endpoints (5 REST endpoints for pass updates)
+6. Stripe webhook handler + order creation
+7. Trip registration (name + passport, dest/dates from Stripe metadata)
+8. Transactional emails (confirmation, charm ready, wallet-not-added fallback)
+9. Unwrap page + trip registration flow
